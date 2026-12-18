@@ -1044,21 +1044,6 @@
             if (['desc', 'dsc', 'ret', 'wd', 'dq', 'disqualified', 'retired'].includes(status)) return false;
             return j.led_pending || ['npt', 'incomplete', 'pending', 'draft'].includes(status) || valorPrincipal(j) === 999999;
         }
-        function agregarInscriptosPendientes() {
-            const covered = new Set();
-            for (const card of jugadores) for (const reg of registrationsDeScorecard(card)) covered.add(String(reg.id));
-            const active = (registrations || []).filter(r => !['cancelled', 'canceled', 'withdrawn', 'deleted'].includes(String(r.registration_status || '').toLowerCase()));
-            for (const reg of active) {
-                if (covered.has(String(reg.id))) continue;
-                const partner = esFourball() ? active.find(r => !covered.has(String(r.id)) && r.id !== reg.id && (String(r.id) === String(reg.partner_registration_id) || String(r.partner_registration_id) === String(reg.id))) : null;
-                covered.add(String(reg.id)); if (partner) covered.add(String(partner.id));
-                jugadores.push({ id: 'pending-' + reg.id, registration_id: reg.id, category_id: reg.category_id || partner?.category_id || null, display_name: [reg.display_name, partner?.display_name].filter(Boolean).join(' / '), card_status: 'npt', led_pending: true, gross: null, net: null, total: null });
-            }
-            if (jugadores.some(j => sinTarjeta(j) && !j.category_id && !registrationsDeScorecard(j).some(r => r.category_id))) {
-                const id = 'led-unassigned'; categorias.push({ id, name: 'Sin categoría asignada', display_order: 99999, category_system: 'new' });
-                for (const j of jugadores) if (sinTarjeta(j) && !j.category_id && !registrationsDeScorecard(j).some(r => r.category_id)) j.category_id = id;
-            }
-        }
         function esNoValido(j) {
             const estado = String(j.card_status || "").toLowerCase();
             return ["desc", "dsc", "npt", "incomplete", "ret", "wd", "dq", "disqualified", "retired"].includes(estado);
@@ -1125,7 +1110,7 @@
             if (aPrincipal !== bPrincipal) return aPrincipal - bPrincipal;
 
             if (esTorneoGross()) {
-                const criteriosGross = [[10, 18], [13, 18], [16, 18], [17, 18], [18, 18]];
+                const criteriosGross = [[10, 18], [13, 18], [16, 18], [18, 18]];
                 const hoyosA = hoyosPorScorecard[a.id] || {};
                 const hoyosB = hoyosPorScorecard[b.id] || {};
                 for (const [desde, hasta] of criteriosGross) {
@@ -1165,7 +1150,7 @@
             const bg = VISTA_SERIE === "aggregate" ? (b.series_scratch_gross ?? 999999) : valorGross(b);
             if (ag !== bg) return ag - bg;
 
-            const criterios = [[10, 18], [13, 18], [16, 18], [17, 18], [18, 18]];
+            const criterios = [[10, 18], [13, 18], [16, 18], [18, 18]];
             const hoyosA = hoyosPorScorecard[a.id] || {};
             const hoyosB = hoyosPorScorecard[b.id] || {};
 
@@ -1510,7 +1495,7 @@
             const valid = positions.filter(x => !esNoValido(x.jugador) && !sinTarjeta(x.jugador)).slice(0, 15);
             const states = positions.filter(x => esNoValido(x.jugador) && !sinTarjeta(x.jugador));
             const pending = positions.filter(x => sinTarjeta(x.jugador)).sort((a, b) => String(a.jugador.display_name).localeCompare(String(b.jugador.display_name), 'es'));
-            return [...valid, ...states, ...pending];
+            return [...valid, ...states, ...pending].slice(0, 8);
         }
         function renderCategoria(grupo) {
             const rows = filasLED(grupo), name = normalizarTexto(grupo.cat.name);
@@ -1853,7 +1838,7 @@
                     registrations = regs || [];
                 }
 
-                if (VISTA_SERIE === "daily") agregarInscriptosPendientes();
+
 
                 hoyosPorScorecard = {};
                 jugadores.forEach(j => {
