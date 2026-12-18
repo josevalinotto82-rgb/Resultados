@@ -1,0 +1,2031 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>VMGC · Resultados LED 1040 × 416</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+            color: #fff;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body.tv-mode {
+            cursor: none;
+        }
+
+        [hidden],
+        .hidden {
+            display: none !important;
+        }
+
+        .screen {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 1040px;
+            height: 416px;
+            transform-origin: center;
+            display: grid;
+            grid-template-rows: 54px minmax(0, 1fr) 52px;
+            gap: 6px;
+            padding: 8px;
+            background: #041a12;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            border-bottom: 4px solid #f5ce32;
+            padding: 0 6px 5px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .logo {
+            width: 43px;
+            height: 43px;
+            object-fit: contain;
+        }
+
+        .title-wrap {
+            min-width: 0;
+        }
+
+        .club {
+            font-size: 12px;
+            letter-spacing: 2px;
+            font-weight: 900;
+            color: #ffe45a;
+        }
+
+        .tournament {
+            font-size: 25px;
+            line-height: 29px;
+            max-width: 730px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-weight: 900;
+        }
+
+        .statusbox {
+            text-align: right;
+            flex: 0 0 auto;
+        }
+
+        .live {
+            font-size: 13px;
+            color: #67ff9c;
+            font-weight: 900;
+        }
+
+        .dot {
+            display: inline-block;
+            background: #34ff86;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+
+        .meta {
+            font-size: 12px;
+            line-height: 17px;
+            max-width: 220px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .music-pill {
+            display: none;
+        }
+
+        .clock {
+            font-size: 17px;
+            line-height: 20px;
+            font-weight: 900;
+        }
+
+        .refresh {
+            font-size: 11px;
+            color: #c8e2d0;
+        }
+
+        .main {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 8px;
+            min-height: 0;
+        }
+
+        .main.has-media {
+            grid-template-columns: minmax(0, 1fr) 226px;
+        }
+
+        .leader-grid {
+            display: grid;
+            gap: 8px;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .category {
+            display: grid;
+            grid-template-rows: 35px minmax(0, 1fr);
+            overflow: hidden;
+            min-width: 0;
+            background: #112e21;
+            border-radius: 4px;
+        }
+
+        .cat-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 0 10px;
+            background: #22e879;
+            color: #031c0c;
+            border-bottom: 3px solid #22e879;
+        }
+
+        .category.yellow .cat-head {
+            border-bottom-color: #ffe049;
+        }
+
+        .category.red .cat-head {
+            border-bottom-color: #ff5b79;
+        }
+
+        .category.white .cat-head {
+            border-bottom-color: #fff;
+        }
+
+        .category.black .cat-head {
+            border-bottom-color: #071b12;
+        }
+
+        .cat-name {
+            font-size: 22px;
+            line-height: 27px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cat-page {
+            font-size: 13px;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+
+        .players {
+            min-height: 0;
+            overflow: hidden;
+            padding: 4px;
+        }
+
+        .players-track {
+            display: grid;
+            grid-auto-rows: 55px;
+            gap: 4px;
+        }
+
+        .player-card {
+            display: grid;
+            grid-template-columns: 32px minmax(0, 1fr) 65px;
+            gap: 6px;
+            align-items: center;
+            padding: 4px 7px;
+            background: #fff;
+            color: #071a12;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .player-card.top1 {
+            background: #ffe23d;
+        }
+
+        .pos {
+            font-weight: 900;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        .p-main {
+            min-width: 0;
+        }
+
+        .p-name {
+            font-size: 23px;
+            line-height: 25px;
+            font-weight: 900;
+            letter-spacing: -.5px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+
+        .p-name span {
+            display: block;
+        }
+
+        .p-sub {
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 17px;
+            white-space: nowrap;
+            overflow: hidden;
+            color: #304239;
+        }
+
+        .scorebox {
+            text-align: center;
+        }
+
+        .net {
+            font-size: 35px;
+            line-height: 35px;
+            font-weight: 900;
+            letter-spacing: -1px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .label-net {
+            font-size: 10px;
+            font-weight: 900;
+            line-height: 10px;
+        }
+
+        .player-card.pair .p-name {
+            font-size: 20px;
+            line-height: 23px;
+        }
+
+        .player-card.invalid {
+            background: #bdc9c1;
+            color: #25332a;
+        }
+
+        .empty-cat {
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 10px;
+            color: #dcffe6;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .modo-una-categoria .p-name {
+            font-size: 28px;
+        }
+
+        .modo-una-categoria .player-card.pair .p-name {
+            font-size: 23px;
+        }
+
+        .media-panel {
+            display: grid;
+            min-height: 0;
+            gap: 6px;
+            grid-template-rows: minmax(0, 1fr);
+        }
+
+        .media-panel.has-both {
+            grid-template-rows: minmax(0, 1fr) 94px;
+        }
+
+        .media-card {
+            display: grid;
+            grid-template-rows: 24px minmax(0, 1fr);
+            min-height: 0;
+            overflow: hidden;
+            border-radius: 4px;
+            background: #fff;
+        }
+
+        .media-title {
+            background: #ffe23d;
+            color: #101d12;
+            text-align: center;
+            font-size: 13px;
+            line-height: 24px;
+            letter-spacing: 1px;
+            font-weight: 900;
+        }
+
+        .media-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            min-height: 0;
+            padding: 9px;
+            background: #fff;
+        }
+
+        .media-img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .secondary-media .media-title {
+            background: #22e879;
+            font-size: 11px;
+            letter-spacing: .5px;
+        }
+
+        .secondary-media .media-content {
+            padding: 3px;
+        }
+
+        .bottom {
+            display: flex;
+            align-items: stretch;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .scratch-card {
+            display: flex;
+            flex: 1;
+            min-width: 0;
+            align-items: center;
+            gap: 14px;
+            background: #ffe23d;
+            color: #071a12;
+            padding: 4px 12px;
+            border-radius: 4px;
+        }
+
+        .scratch-title {
+            font-size: 13px;
+            font-weight: 900;
+            line-height: 16px;
+            max-width: 115px;
+            flex: 0 0 115px;
+        }
+
+        .scratch-list {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex: 1;
+            min-width: 0;
+            gap: 10px;
+        }
+
+        .scratch-name {
+            display: block;
+            font-size: 25px;
+            font-weight: 900;
+            white-space: nowrap;
+            overflow: hidden;
+            letter-spacing: -.6px;
+        }
+
+        .scratch-name span {
+            display: inline;
+        }
+
+        .scratch-score {
+            font-size: 36px;
+            font-weight: 900;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .two-scratch .scratch-card {
+            gap: 8px;
+            padding: 4px 9px;
+        }
+
+        .two-scratch .scratch-title {
+            max-width: 85px;
+            flex-basis: 85px;
+            font-size: 11px;
+        }
+
+        .two-scratch .scratch-name {
+            font-size: 20px;
+        }
+
+        .two-scratch .scratch-score {
+            font-size: 31px;
+        }
+
+        .footer-message {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 22px;
+            font-weight: 900;
+            color: #ffe23d;
+        }
+
+        .footer-message small {
+            font-size: 13px;
+            line-height: 18px;
+            color: #d7f4e0;
+            max-width: 310px;
+        }
+
+        .rotation-info {
+            display: none;
+        }
+
+        .loading,
+        .setup {
+            position: fixed;
+            inset: 0;
+            background: #041a12;
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 900;
+        }
+
+        .setup {
+            display: none;
+        }
+
+        .media-inline {
+            display: none;
+        }
+
+        html,
+        body {
+            background: #edf3ef;
+            color: #153e2d;
+        }
+
+        .screen {
+            background: #f4f7f3;
+        }
+
+        .topbar {
+            border-bottom: 4px solid transparent;
+            border-image: linear-gradient(90deg, #174f38 0%, #174f38 79%, #c6a44c 79%, #c6a44c 100%) 1;
+        }
+
+        .club {
+            color: #957324;
+        }
+
+        .tournament {
+            color: #113f2d;
+        }
+
+        .live {
+            color: #246143;
+        }
+
+        .dot {
+            background: #337b54;
+        }
+
+        .meta {
+            color: #42584d;
+        }
+
+        .refresh {
+            color: #5f7167;
+        }
+
+        .category {
+            background: #e6eee8;
+            border: 1px solid #becfc3;
+            border-radius: 5px;
+        }
+
+        .cat-head {
+            background: #dcebe0;
+            color: #133f2d;
+            border-bottom-color: #60836b;
+        }
+
+        .category.yellow .cat-head {
+            border-bottom-color: #c6a44c;
+        }
+
+        .category.red .cat-head {
+            border-bottom-color: #ab7781;
+        }
+
+        .category.white .cat-head {
+            border-bottom-color: #bccac2;
+        }
+
+        .category.black .cat-head {
+            border-bottom-color: #174b34;
+        }
+
+        .player-card {
+            background: #fff;
+            color: #183a2b;
+            border: 1px solid #d6e1d9;
+        }
+
+        .player-card.top1 {
+            background: #fffdf6;
+            border-left: 4px solid #b8953c;
+            padding-left: 4px;
+        }
+
+        .pos {
+            color: #446651;
+        }
+
+        .net {
+            color: #123f2c;
+        }
+
+        .label-net {
+            color: #5d7165;
+        }
+
+        .p-sub {
+            color: #53675b;
+        }
+
+        .player-card.invalid {
+            background: #edf0ed;
+            color: #56615a;
+        }
+
+        .empty-cat {
+            color: #42614e;
+        }
+
+        .media-card {
+            border: 1px solid #c4d5d0;
+            border-radius: 5px;
+        }
+
+        .media-title {
+            background: #e2ecf1;
+            color: #285269;
+            border-bottom: 2px solid #bd9e4a;
+        }
+
+        .secondary-media .media-title {
+            background: #dcebe0;
+            color: #194b35;
+        }
+
+        .scratch-card {
+            background: #e1ece5;
+            color: #153f2d;
+            border: 1px solid #bdcfc2;
+            border-left: 5px solid #b49543;
+            border-radius: 5px;
+        }
+
+        .scratch-title {
+            color: #365d46;
+        }
+
+        .scratch-score {
+            color: #16462f;
+        }
+
+        .footer-message {
+            color: #214c36;
+        }
+
+        .footer-message small {
+            color: #5b7062;
+        }
+
+        .loading,
+        .setup {
+            background: #f4f7f3;
+            color: #153f2d;
+        }
+
+        .players-track {
+            grid-auto-rows: 43px;
+            gap: 3px;
+        }
+
+        .player-card {
+            padding-top: 2px;
+            padding-bottom: 2px;
+        }
+
+        .p-name {
+            font-size: 21px;
+            line-height: 23px;
+        }
+
+        .p-sub {
+            font-size: 11px;
+            line-height: 13px;
+        }
+
+        .net {
+            font-size: 31px;
+            line-height: 30px;
+        }
+
+        .pos {
+            font-size: 22px;
+        }
+
+        .player-card.pair .p-name {
+            font-size: 18px;
+            line-height: 19px;
+        }
+
+        .player-card.scratch-winner {
+            background: #edf3f7;
+            border-left: 4px solid #b49543;
+            padding-left: 4px;
+        }
+
+        .scratch-winner .pos {
+            color: #947127;
+        }
+
+        .scratch-winner .p-sub {
+            color: #36586c;
+            font-weight: 900;
+        }
+
+        /* Resultado contenido dentro de cada fila, incluidos valores de tres cifras. */
+        .player-card {
+            grid-template-columns: 30px minmax(0, 1fr) 68px;
+        }
+
+        .scorebox {
+            min-width: 0;
+            align-self: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1px;
+        }
+
+        .net {
+            max-width: 100%;
+            font-size: 27px;
+            line-height: 28px;
+            letter-spacing: -0.6px;
+            white-space: nowrap;
+        }
+
+        .label-net {
+            font-size: 9px;
+            line-height: 10px;
+        }
+
+
+        /* Puestos premiados y separación respecto del apellido. */
+        .player-card {
+            grid-template-columns: 37px minmax(0, 1fr) 68px;
+            column-gap: 9px;
+        }
+
+        .pos {
+            font-size: 20px;
+            line-height: 24px;
+            white-space: nowrap;
+        }
+
+        .player-card.top1 {
+            background: #fffaf0;
+            border-left: 4px solid #b8953c;
+            padding-left: 4px;
+        }
+
+        .player-card.top1 .pos {
+            color: #856514;
+            font-weight: 900;
+        }
+
+        .player-card.top2 {
+            background: #edf4ef;
+            border-left: 4px solid #49765a;
+            padding-left: 4px;
+        }
+
+        .player-card.top2 .pos {
+            color: #28583c;
+            font-weight: 900;
+        }
+
+        .player-card.pending {
+            background: #f7f8f7;
+            color: #66736b;
+            border-left: 4px solid #c2cdc5;
+            padding-left: 4px;
+        }
+
+        .pending .p-name {
+            color: #66736b;
+        }
+
+        .pending .p-sub {
+            color: #6a776f;
+        }
+
+        .pending.pair .p-name {
+            font-size: 16px;
+            line-height: 16px;
+        }
+
+        .pending.pair .p-sub {
+            font-size: 10px;
+            line-height: 11px;
+        }
+
+        .cat-page {
+            font-size: 10px;
+        }
+    </style>
+</head>
+
+<body class="tv-mode">
+    <div id="loading" class="loading">Cargando resultados…</div>
+    <div id="setup" class="setup"><select id="torneoSelect"></select></div>
+    <div class="screen">
+        <header class="topbar">
+            <div class="brand"><img src="escudo.png" class="logo" alt="Villa María Golf Club">
+                <div class="title-wrap">
+                    <div class="club">VILLA MARÍA GOLF CLUB</div>
+                    <div id="titulo" class="tournament">RESULTADOS EN VIVO</div>
+                </div>
+            </div>
+            <div class="statusbox">
+                <div class="live"><span class="dot"></span>EN VIVO · <span id="hora">--:--</span></div>
+                <div id="subtitulo" class="meta"></div>
+                <div id="refreshInfo" class="refresh">Conectando…</div>
+                <div id="musicStatus" class="music-pill"></div>
+            </div>
+        </header>
+        <main class="main" id="mainArea">
+            <section id="leaderGrid" class="leader-grid"></section>
+            <aside id="mediaPanel" class="media-panel hidden">
+                <section id="sponsorCard" class="media-card">
+                    <div class="media-title">NOS ACOMPAÑAN</div>
+                    <div id="sponsorContent" class="media-content"></div>
+                </section>
+                <section id="mediaCard" class="media-card secondary-media">
+                    <div id="mediaLabel" class="media-title"></div>
+                    <div id="mediaContent" class="media-content"></div>
+                </section>
+            </aside>
+        </main>
+        <footer class="bottom">
+            <div id="scratchCabCard" class="scratch-card hidden">
+                <div class="scratch-title"></div>
+                <div class="scratch-list"></div>
+            </div>
+            <div id="scratchDamCard" class="scratch-card hidden">
+                <div class="scratch-title"></div>
+                <div class="scratch-list"></div>
+            </div>
+            <div id="footerMessage" class="footer-message">PASIÓN POR EL GOLF <small>Clasificaciones en vivo<br>Villa
+                    María Golf Club</small></div><span id="rotationInfo" class="rotation-info"></span>
+        </footer>
+    </div>
+    <audio id="bgMusic" preload="none" loop playsinline muted></audio>
+    <script type="module">
+        import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+        const supabase = createClient(
+            "https://bnnfolhrqxgxjmobclrm.supabase.co",
+            "sb_publishable_pNxU4AFpAZPpeJ0wICLvIw_6nW90njQ"
+        );
+
+        const params = new URLSearchParams(window.location.search);
+        const SETTINGS_ID = params.get("settings") || "main";
+        let torneoId = (params.get("id") || "").trim();
+
+        let MOSTRAR_SCRATCH_CAB = true;
+        let MOSTRAR_SCRATCH_DAM = true;
+        let EXCLUIR_SCRATCH_EN_CATEGORIA = true;
+        let MOSTRAR_FOTOS = true;
+        let MOSTRAR_SPONSORS = true;
+        let MOSTRAR_LOGO_MEDIA = true;
+        let MOSTRAR_QR = true;
+        let MOSTRAR_MEDIA = true;
+        let MUSICA_ACTIVA = true;
+        let VISTA_SERIE = "daily";
+        const AUDIO_PATH = "audio/musica.mp3";
+
+        const PAGE_SIZE = 4;
+        const ROJAS_PAGE_SIZE = 4;
+        const CATEGORY_COLUMNS = 2;
+        let ROTATE_MS = 14000;
+        const FALLBACK_REFRESH_MS = 15000;
+        let MEDIA_ROTATE_MS = 9000;
+
+        let torneoActual = null;
+        let categorias = [];
+        let jugadores = [];
+        let registrations = [];
+        let hoyosPorScorecard = {};
+        let scrollFrame = null;
+        let ultimoFrame = 0;
+        const scrollState = new Map();
+        let refreshTimer = null;
+        let realtimeChannel = null;
+        let mediaUrls = [];
+        let mediaItems = [];
+        let mediaIndex = 0;
+        let mediaTimer = null;
+        let cargando = false;
+        let settingsActual = null;
+        let settingsChannel = null;
+        let settingsPollTimer = null;
+        let ultimaMarcaSettings = "";
+        let scratchGanadoresCategoriaSet = new Set();
+        let ledScrollStart = 0; let ledPage = 0, ledGroups = [], ledDeadline = 0, ledSignature = "";
+        let sponsorItems = [], mediaLoading = false;
+
+        function esTorneoGross() {
+            return String(torneoActual?.scoring_mode || "net").toLowerCase() === "gross";
+        }
+
+        function boolSetting(row, key, fallback = true) {
+            const valor = row?.[key];
+            return valor === null || valor === undefined ? fallback : !!valor;
+        }
+
+        function firmaSettings(row) {
+            return JSON.stringify({
+                tournament_id: row?.tournament_id || "",
+                show_scratch_male: row?.show_scratch_male,
+                show_scratch_female: row?.show_scratch_female,
+                exclude_scratch_from_category: row?.exclude_scratch_from_category,
+                show_photos: row?.show_photos,
+                show_sponsors: row?.show_sponsors,
+                show_logo_media: row?.show_logo_media,
+                show_qr: row?.show_qr,
+                music_enabled: row?.music_enabled,
+                media_rotation_seconds: row?.media_rotation_seconds,
+                leaderboard_rotation_seconds: row?.leaderboard_rotation_seconds,
+                series_view_mode: row?.series_view_mode,
+                updated_at: row?.updated_at || ""
+            });
+        }
+
+        function aplicarSettings(row) {
+            settingsActual = row || {};
+            torneoId = String(row?.tournament_id || params.get("id") || "").trim();
+
+            MOSTRAR_SCRATCH_CAB = boolSetting(row, "show_scratch_male", true);
+            MOSTRAR_SCRATCH_DAM = boolSetting(row, "show_scratch_female", true);
+            EXCLUIR_SCRATCH_EN_CATEGORIA = boolSetting(row, "exclude_scratch_from_category", true);
+            MOSTRAR_FOTOS = boolSetting(row, "show_photos", true);
+            MOSTRAR_SPONSORS = boolSetting(row, "show_sponsors", true);
+            MOSTRAR_LOGO_MEDIA = boolSetting(row, "show_logo_media", true);
+            MOSTRAR_QR = boolSetting(row, "show_qr", true);
+            MUSICA_ACTIVA = boolSetting(row, "music_enabled", true);
+            VISTA_SERIE = row?.series_view_mode === "aggregate" ? "aggregate" : "daily";
+            MOSTRAR_MEDIA = MOSTRAR_FOTOS || MOSTRAR_SPONSORS || MOSTRAR_LOGO_MEDIA || MOSTRAR_QR;
+
+            const mediaSeg = Number(row?.media_rotation_seconds || 9);
+            const leaderSeg = Number(row?.leaderboard_rotation_seconds || 14);
+            MEDIA_ROTATE_MS = Math.max(3, mediaSeg) * 1000;
+            ROTATE_MS = Math.max(5, leaderSeg) * 1000;
+        }
+
+        async function cargarSettings() {
+            const { data, error } = await supabase
+                .from("tv_settings")
+                .select("*")
+                .eq("id", SETTINGS_ID)
+                .single();
+
+            if (error || !data) throw error || new Error("No se encontró la configuración de TV");
+            aplicarSettings(data);
+            ultimaMarcaSettings = firmaSettings(data);
+            return data;
+        }
+
+        async function recargarPorCambioSettings() {
+            const viejoTorneoId = torneoId;
+            await cargarSettings();
+
+            if (!torneoId) {
+                document.getElementById("titulo").textContent = "Sin torneo seleccionado";
+                document.getElementById("subtitulo").textContent = "Elegí un torneo desde tv_control.html";
+                document.getElementById("leaderGrid").innerHTML = `<div class="empty-cat">Sin torneo seleccionado</div>`;
+                document.getElementById("loading").classList.add("hidden");
+                return;
+            }
+
+            if (viejoTorneoId !== torneoId) {
+                scrollState.clear();
+                pairIndex = 0;
+                pairPauseUntil = performance.now() + 3000;
+                pairTransition = null;
+                iniciarRealtime();
+            }
+
+            await cargarLeaderboard();
+            cargarMedia().catch(console.warn);
+            iniciarRotacion();
+            if (MUSICA_ACTIVA) iniciarMusica();
+            else pausarMusica();
+        }
+
+        function fechaAObjeto(fecha) {
+            const texto = String(fecha || "").trim();
+            if (!texto) return null;
+            const partes = texto.split("-");
+            if (partes.length === 3) {
+                const [yyyy, mm, dd] = partes;
+                return new Date(Number(yyyy), Number(mm) - 1, Number(dd));
+            }
+            const f = new Date(texto);
+            return Number.isNaN(f.getTime()) ? null : f;
+        }
+
+        function formatearFecha(fecha) {
+            const f = fechaAObjeto(fecha);
+            if (!f) return String(fecha || "");
+            const dd = String(f.getDate()).padStart(2, "0");
+            const mm = String(f.getMonth() + 1).padStart(2, "0");
+            const yyyy = String(f.getFullYear());
+            return `${dd}/${mm}/${yyyy}`;
+        }
+
+        function parseNumero(valor) {
+            if (valor === undefined || valor === null || valor === "") return null;
+            const limpio = String(valor).trim().replace(",", ".");
+            const x = Number(limpio);
+            return Number.isNaN(x) ? null : x;
+        }
+
+        function n(valor) {
+            const x = Number(String(valor ?? "").trim().replace(",", "."));
+            return Number.isNaN(x) ? 0 : x;
+        }
+
+        function normalizarTexto(texto) {
+            return String(texto || "")
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[,.;:()]/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function nombreModalidad() {
+            return normalizarTexto(torneoActual?.game_modes?.name || "");
+        }
+
+        function esMedal() {
+            return nombreModalidad().includes("medal");
+        }
+
+        function esAmericana() {
+            const nombre = nombreModalidad();
+
+            return (
+                nombre.includes("americana") ||
+                nombre.includes("american")
+            );
+        }
+
+        function esFourball() {
+            const nombre = nombreModalidad();
+
+            return (
+                nombre.includes("fourball") ||
+                nombre.includes("four ball")
+            );
+        }
+
+        function normalizarGenero(valor) {
+            const g = normalizarTexto(valor);
+            if (["male", "m", "masculino", "hombre", "caballero", "caballeros"].includes(g)) return "male";
+            if (["female", "f", "femenino", "mujer", "dama", "damas"].includes(g)) return "female";
+            return "";
+        }
+
+        function generoJugador(j) {
+            return normalizarGenero(j?.player_gender || j?.gender || "");
+        }
+
+        function sinTarjeta(j) {
+            const status = String(j.card_status || '').toLowerCase();
+            if (['desc', 'dsc', 'ret', 'wd', 'dq', 'disqualified', 'retired'].includes(status)) return false;
+            return j.led_pending || ['npt', 'incomplete', 'pending', 'draft'].includes(status) || valorPrincipal(j) === 999999;
+        }
+        function agregarInscriptosPendientes() {
+            const covered = new Set();
+            for (const card of jugadores) for (const reg of registrationsDeScorecard(card)) covered.add(String(reg.id));
+            const active = (registrations || []).filter(r => !['cancelled', 'canceled', 'withdrawn', 'deleted'].includes(String(r.registration_status || '').toLowerCase()));
+            for (const reg of active) {
+                if (covered.has(String(reg.id))) continue;
+                const partner = esFourball() ? active.find(r => !covered.has(String(r.id)) && r.id !== reg.id && (String(r.id) === String(reg.partner_registration_id) || String(r.partner_registration_id) === String(reg.id))) : null;
+                covered.add(String(reg.id)); if (partner) covered.add(String(partner.id));
+                jugadores.push({ id: 'pending-' + reg.id, registration_id: reg.id, category_id: reg.category_id || partner?.category_id || null, display_name: [reg.display_name, partner?.display_name].filter(Boolean).join(' / '), card_status: 'npt', led_pending: true, gross: null, net: null, total: null });
+            }
+            if (jugadores.some(j => sinTarjeta(j) && !j.category_id && !registrationsDeScorecard(j).some(r => r.category_id))) {
+                const id = 'led-unassigned'; categorias.push({ id, name: 'Sin categoría asignada', display_order: 99999, category_system: 'new' });
+                for (const j of jugadores) if (sinTarjeta(j) && !j.category_id && !registrationsDeScorecard(j).some(r => r.category_id)) j.category_id = id;
+            }
+        }
+        function esNoValido(j) {
+            const estado = String(j.card_status || "").toLowerCase();
+            return ["desc", "dsc", "npt", "incomplete", "ret", "wd", "dq", "disqualified", "retired"].includes(estado);
+        }
+
+        function textoEstadoVisible(j) {
+            const estado = String(j.card_status || "").toLowerCase();
+            if (estado === "desc" || estado === "dsc" || estado === "dq" || estado === "disqualified") return "DESC";
+            if (["ret", "wd", "retired"].includes(estado)) return "RET";
+            if (estado === "npt" || estado === "incomplete") return "-";
+            return "";
+        }
+
+        function valorGross(j) {
+            if (esNoValido(j)) return 999999;
+            const gross = parseNumero(j.gross);
+            if (gross === null || gross <= 0) return 999999;
+            return gross;
+        }
+
+        function valorPrincipal(j) {
+            if (esNoValido(j)) return 999999;
+            if (esTorneoGross()) return valorGross(j);
+            if (esAmericana()) return valorGross(j);
+            const total = parseNumero(j.total);
+            const net = parseNumero(j.net);
+            const gross = parseNumero(j.gross);
+            if (total !== null && total > 0) return total;
+            if (net !== null && net > 0) return net;
+            if (gross !== null && gross > 0) return gross;
+            return 999999;
+        }
+
+        function sumaHoyosArray(hoyos, desde, hasta) {
+            let total = 0;
+            for (let i = desde; i <= hasta; i++) total += n(hoyos[i]);
+            return total;
+        }
+
+        function hcpJuego(j) {
+            const hcp = parseNumero(j.playing_handicap);
+            return hcp === null ? 0 : hcp;
+        }
+
+        function valorDesempateNeto(j, desde, hasta, divisorHcp) {
+            const hoyos = hoyosPorScorecard[j.id] || {};
+            const suma = sumaHoyosArray(hoyos, desde, hasta);
+            return suma - (hcpJuego(j) / divisorHcp);
+        }
+
+        function compararJugadores(a, b) {
+            const ordenEstado = { valid: 0, desc: 1, npt: 2, incomplete: 3 };
+            const ea = ordenEstado[String(a.card_status || "").toLowerCase()] ?? 9;
+            const eb = ordenEstado[String(b.card_status || "").toLowerCase()] ?? 9;
+            if (ea !== eb) return ea - eb;
+            if (ea !== 0) return String(a.display_name || "").localeCompare(String(b.display_name || ""), "es");
+            if (VISTA_SERIE === "aggregate") {
+                const countDiff = (b.series_counted_rounds || 0) - (a.series_counted_rounds || 0);
+                if (countDiff) return countDiff;
+            }
+
+            const aPrincipal = valorPrincipal(a);
+            const bPrincipal = valorPrincipal(b);
+            if (aPrincipal !== bPrincipal) return aPrincipal - bPrincipal;
+
+            if (esTorneoGross()) {
+                const criteriosGross = [[10, 18], [13, 18], [16, 18], [17, 18], [18, 18]];
+                const hoyosA = hoyosPorScorecard[a.id] || {};
+                const hoyosB = hoyosPorScorecard[b.id] || {};
+                for (const [desde, hasta] of criteriosGross) {
+                    const sa = sumaHoyosArray(hoyosA, desde, hasta);
+                    const sb = sumaHoyosArray(hoyosB, desde, hasta);
+                    if (sa !== sb) return sa - sb;
+                }
+                return String(a.display_name || "").localeCompare(String(b.display_name || ""), "es");
+            }
+
+            const criterios = [
+                { desde: 10, hasta: 18, divisor: 2 },
+                { desde: 13, hasta: 18, divisor: 3 },
+                { desde: 16, hasta: 18, divisor: 6 },
+                { desde: 18, hasta: 18, divisor: 9 }
+            ];
+
+            for (const c of criterios) {
+                const va = valorDesempateNeto(a, c.desde, c.hasta, c.divisor);
+                const vb = valorDesempateNeto(b, c.desde, c.hasta, c.divisor);
+                if (Math.abs(va - vb) > 0.00001) return va - vb;
+            }
+
+            return String(a.display_name || "").localeCompare(String(b.display_name || ""), "es");
+        }
+
+        function compararScratch(a, b) {
+            const ea = String(a.card_status || "").toLowerCase();
+            const eb = String(b.card_status || "").toLowerCase();
+            if (VISTA_SERIE === "aggregate") {
+                const countDiff = (b.series_rounds_played || 0) - (a.series_rounds_played || 0);
+                if (countDiff) return countDiff;
+            }
+            if (ea !== "valid" || eb !== "valid") return compararJugadores(a, b);
+
+            const ag = VISTA_SERIE === "aggregate" ? (a.series_scratch_gross ?? 999999) : valorGross(a);
+            const bg = VISTA_SERIE === "aggregate" ? (b.series_scratch_gross ?? 999999) : valorGross(b);
+            if (ag !== bg) return ag - bg;
+
+            const criterios = [[10, 18], [13, 18], [16, 18], [17, 18], [18, 18]];
+            const hoyosA = hoyosPorScorecard[a.id] || {};
+            const hoyosB = hoyosPorScorecard[b.id] || {};
+
+            for (const [desde, hasta] of criterios) {
+                const sa = sumaHoyosArray(hoyosA, desde, hasta);
+                const sb = sumaHoyosArray(hoyosB, desde, hasta);
+                if (sa !== sb) return sa - sb;
+            }
+
+            return String(a.display_name || "").localeCompare(String(b.display_name || ""), "es");
+        }
+
+        function jugadorEnRangoScratch(j, genero) {
+            if (esNoValido(j) || sinTarjeta(j)) return false;
+            if (VISTA_SERIE === "aggregate" && !j.series_rounds_played) return false;
+            if (generoJugador(j) !== genero) return false;
+            const idx = parseNumero(j.official_index);
+            if (idx === null) return false;
+            return idx >= -10 && idx <= 9 && (genero === "male" || genero === "female");
+            return false;
+        }
+
+        function escapeHtml(value) {
+            return String(value ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function valorDisplay(valor, fallback = "-") {
+            if (valor === undefined || valor === null || valor === "") return fallback;
+            return String(valor);
+        }
+
+        function ordenarCategorias(cats) {
+            return cats.slice().sort((a, b) => {
+                const oa = a.display_order ?? 99;
+                const ob = b.display_order ?? 99;
+                if (oa !== ob) return oa - ob;
+                return String(a.name || "").localeCompare(String(b.name || ""), "es");
+            });
+        }
+
+        function registrationPorId(id) {
+            const buscado = String(id || "").trim();
+            if (!buscado) return null;
+
+            return (registrations || []).find(r =>
+                String(r?.id || "").trim() === buscado
+            ) || null;
+        }
+
+        function registrationsDeScorecard(sc) {
+            const salida = [];
+            const vistos = new Set();
+
+            function agregar(reg) {
+                if (!reg?.id) return;
+                const id = String(reg.id);
+                if (vistos.has(id)) return;
+                vistos.add(id);
+                salida.push(reg);
+            }
+
+            const principal = registrationPorId(sc?.registration_id);
+
+            if (principal) {
+                agregar(principal);
+
+                if (principal.partner_registration_id) {
+                    agregar(registrationPorId(principal.partner_registration_id));
+                }
+
+                // La relación de pareja puede estar guardada sólo del otro lado.
+                (registrations || [])
+                    .filter(r =>
+                        String(r?.partner_registration_id || "") === String(principal.id)
+                    )
+                    .forEach(agregar);
+            }
+
+            return salida;
+        }
+
+        function jugadorPerteneceCategoria(sc, cat) {
+            const categoryId = String(cat?.id || "");
+            if (!categoryId) return false;
+
+            if (String(sc?.category_id || "") === categoryId) return true;
+
+            return registrationsDeScorecard(sc).some(reg =>
+                String(reg?.category_id || "") === categoryId
+            );
+        }
+
+        function getCategoriasConJugadores() {
+            const ordenadas = ordenarCategorias(categorias).filter(cat =>
+                !esTorneoGross() || !normalizarTexto(cat.name).includes("scratch")
+            );
+
+            let grupos = ordenadas.map(cat => {
+                const lista = (jugadores || [])
+                    .filter(j => {
+                        if (!jugadorPerteneceCategoria(j, cat)) return false;
+
+                        // En la categoría única de Damas Rojas, el grupo -10 a 9 solo juega scratch.
+                        if (!esTorneoGross() && MOSTRAR_SCRATCH_DAM && cantidadScratch("female") > 0 && VISTA_SERIE === "aggregate" && generoJugador(j) === "female") {
+                            const idx = parseNumero(j.official_index);
+                            return idx !== null && idx > 9 && idx <= 54;
+                        }
+                        return true;
+                    })
+                    .slice()
+                    .sort(compararJugadores);
+
+                return {
+                    key: `cat_${cat.id}`,
+                    cat,
+                    lista
+                };
+            });
+
+            const conJugadores = grupos.filter(g => g.lista.length > 0);
+            if (conJugadores.length) grupos = conJugadores;
+
+            // La pantalla LED recorre todas las categorías en dos columnas.
+
+            return grupos.map(g => ({ ...g, mediaSlot: false }));
+        }
+
+        function claveJugadorSerie(sc, registration) {
+            const linkedId = String(registration?.linked_player_id || "").trim();
+            if (linkedId) return `player:${linkedId}`;
+
+            const matricula = String(sc?.aag_member_number || registration?.aag_member_number || "").trim();
+            if (matricula) return `aag:${matricula}`;
+
+            return `name:${normalizarTexto(sc?.display_name)}`;
+        }
+
+        async function cargarAcumuladoSerie(torneo) {
+            const { data: fechas, error: errorFechas } = await supabase
+                .from("tournaments")
+                .select("id, tournament_date, series_round_number")
+                .eq("series_id", torneo.series_id)
+                .eq("data_schema_version", 2)
+                .order("series_round_number", { ascending: true })
+                .order("tournament_date", { ascending: true });
+
+            if (errorFechas) throw errorFechas;
+
+            const tournamentIds = (fechas || []).map(t => t.id);
+            if (!tournamentIds.length) return [];
+
+            const [{ data: cards, error: errorCards }, { data: cats, error: errorCats }, { data: regs, error: errorRegs }] = await Promise.all([
+                supabase.from("scorecards").select(`
+                    id, tournament_id, registration_id, display_name, gross, net, total,
+                    card_status, category_id, official_index, playing_handicap,
+                    player_gender, aag_member_number
+                `).in("tournament_id", tournamentIds),
+                supabase.from("tournament_categories")
+                    .select("id, tournament_id, name")
+                    .in("tournament_id", tournamentIds),
+                supabase.from("registrations")
+                    .select("id, linked_player_id, aag_member_number")
+                    .in("tournament_id", tournamentIds)
+            ]);
+
+            if (errorCards) throw errorCards;
+            if (errorCats) throw errorCats;
+            if (errorRegs) throw errorRegs;
+
+            const validas = (cards || []).filter(sc => !esNoValido(sc));
+            const fechasJugadas = fechas || [];
+            const regById = new Map((regs || []).map(r => [String(r.id), r]));
+            const catById = new Map((cats || []).map(c => [String(c.id), c]));
+            const categoriaActualPorNombre = new Map(
+                (categorias || []).map(c => [normalizarTexto(c.name), c.id])
+            );
+            const acumulados = new Map();
+
+            validas.forEach(sc => {
+                const neto = parseNumero(sc.net ?? sc.total);
+                const gross = parseNumero(sc.gross);
+                if (gross === null || gross <= 0) return;
+                if (!esTorneoGross() && (neto === null || neto <= 0)) return;
+
+                const reg = regById.get(String(sc.registration_id || ""));
+                const key = claveJugadorSerie(sc, reg);
+                const categoriaNombre = catById.get(String(sc.category_id || ""))?.name || "";
+                const actual = acumulados.get(key) || {
+                    key,
+                    display_name: sc.display_name,
+                    player_gender: sc.player_gender || (/damas?|rojas?/.test(normalizarTexto(categoriaNombre)) ? "female" : "male"),
+                    official_index: sc.official_index,
+                    playing_handicap: sc.playing_handicap,
+                    category_name: categoriaNombre,
+                    porFecha: new Map()
+                };
+
+                actual.display_name = sc.display_name || actual.display_name;
+                actual.player_gender = sc.player_gender || actual.player_gender;
+                actual.official_index = sc.official_index ?? actual.official_index;
+                actual.playing_handicap = sc.playing_handicap ?? actual.playing_handicap;
+                actual.category_name = categoriaNombre || actual.category_name;
+                actual.porFecha.set(sc.tournament_id, {
+                    neto: esTorneoGross() ? gross : neto,
+                    gross
+                });
+                acumulados.set(key, actual);
+            });
+
+            return [...acumulados.values()].map(ac => {
+                const tarjetas = fechasJugadas.map(t => ac.porFecha.get(t.id)).filter(Boolean);
+                const parcialesNeto = fechasJugadas.map(t => ac.porFecha.get(t.id)?.neto ?? null);
+                const parcialesGross = fechasJugadas.map(t => ac.porFecha.get(t.id)?.gross ?? null);
+                const genero = normalizarGenero(ac.player_gender);
+                const indice = parseNumero(ac.official_index);
+                const nombreCategoria = normalizarTexto(ac.category_name);
+                const esDamaScratch = genero === "female" && indice !== null && indice >= -10 && indice <= 9;
+                const esNegras = genero === "male" && /negras?|negros?|black/.test(nombreCategoria);
+                const fechasRequeridas = esNegras ? 3 : 2;
+                // Los resultados parciales se publican mientras se juega la serie.
+                const mejoresNeto = tarjetas.map(c => c.neto).sort((a, b) => a - b).slice(0, fechasRequeridas);
+                const mejoresGross = tarjetas.map(c => c.gross).sort((a, b) => a - b).slice(0, fechasRequeridas);
+                const completo = tarjetas.length >= fechasRequeridas;
+                const scratchCompleto = (esDamaScratch || (genero === "male" && indice !== null && indice >= -10 && indice <= 9))
+                    && tarjetas.length >= 3;
+
+                return {
+                    id: ac.key,
+                    display_name: ac.display_name,
+                    player_gender: ac.player_gender,
+                    official_index: ac.official_index,
+                    playing_handicap: ac.playing_handicap,
+                    category_id: categoriaActualPorNombre.get(normalizarTexto(ac.category_name)) ||
+                        (genero === "female" ? (categorias.find(c => /rojas?|damas?/.test(normalizarTexto(c.name)))?.id || "") : ""),
+                    category_name: ac.category_name,
+                    card_status: "valid",
+                    series_complete: completo,
+                    series_rounds_played: tarjetas.length,
+                    series_counted_rounds: Math.min(tarjetas.length, fechasRequeridas),
+                    series_rounds_required: fechasRequeridas,
+                    series_scratch_complete: scratchCompleto,
+                    series_scratch_gross: tarjetas.reduce((sum, c) => sum + c.gross, 0),
+                    series_net_scores: parcialesNeto,
+                    series_gross_scores: parcialesGross,
+                    series_counted_net: mejoresNeto,
+                    net: mejoresNeto.reduce((sum, v) => sum + v, 0),
+                    total: mejoresNeto.reduce((sum, v) => sum + v, 0),
+                    gross: mejoresGross.reduce((sum, v) => sum + v, 0),
+                    hole_scores: {}
+                };
+            }).filter(j => j.category_id);
+
+        }
+
+        function getPageSize(grupo) {
+            return grupo?.mediaSlot ? ROJAS_PAGE_SIZE : PAGE_SIZE;
+        }
+
+        function calcularScratchGanadores() {
+            const winners = new Set();
+            if (esMedal() && !esFourball() && !esTorneoGross() && MOSTRAR_SCRATCH_CAB) {
+                const winner = jugadores.filter(j => jugadorEnRangoScratch(j, 'male')).slice().sort(compararScratch)[0];
+                if (winner) winners.add(winner.id);
+            } return winners;
+        }
+
+        function calcularPosiciones(lista) {
+            /*
+             * La lista ya llega ordenada dentro de SU categoría.
+             * Por lo tanto, en torneos nuevos el 1° de cada grupo es el
+             * ganador real de esa tournament_category.
+             *
+             * En Medal, si está activada la exclusión del Scratch,
+             * el ganador Scratch se saltea y el siguiente pasa a ser 1°.
+             */
+            let posicion = 1;
+
+            return lista.map(j => {
+                const scratchWinner = !esTorneoGross() && scratchGanadoresCategoriaSet.has(j.id);
+
+                if (esNoValido(j)) {
+                    return { jugador: j, pos: "", scratchWinner: false };
+                }
+
+                if (scratchWinner) {
+                    return { jugador: j, pos: "", scratchWinner: true };
+                }
+
+                return { jugador: j, pos: posicion++, scratchWinner: false };
+            });
+        }
+
+        function nombreLED(name) {
+            const short = value => {
+                const parts = String(value || "Sin nombre").trim().split(",");
+                if (parts.length < 2 || value.length < 23) return value;
+                let surname = parts[0].trim();
+                if (surname.length > 20) surname = surname.split(/\s+/).map((word, i) => i ? word[0] + "." : word).join(" ");
+                return surname + ", " + parts.slice(1).join(" ").trim().split(/\s+/).filter(Boolean).map(word => word[0] + ".").join(" ");
+            };
+            return String(name || "Sin nombre").split(/\s*\/\s*/).map(part => '<span>' + escapeHtml(short(part)) + '</span>').join("");
+        }
+        function renderPlayerCard(item) {
+            const j = item.jugador, pending = sinTarjeta(j), invalid = esNoValido(j), series = VISTA_SERIE === "aggregate";
+            const score = invalid ? textoEstadoVisible(j) : esTorneoGross() || esAmericana() ? j.gross : (j.net ?? j.total);
+            const label = esTorneoGross() ? "GROSS" : esAmericana() ? "RESULTADO" : "NETO";
+            const details = series ? (esTorneoGross() ? j.series_gross_scores : j.series_counted_net || []).map(v => v ?? "—").join(" + ") : esTorneoGross() || esAmericana() ? "" : (item.scratchWinner ? 'SCRATCH · G ' : 'G ') + valorDisplay(j.gross) + ' · HCP ' + valorDisplay(j.playing_handicap);
+            const pair = String(j.display_name || "").includes("/");
+            return '<div class="player-card ' + (item.scratchWinner ? 'scratch-winner ' : item.pos === 1 ? 'top1 ' : item.pos === 2 ? 'top2 ' : '') + (pair ? 'pair ' : '') + (pending ? 'pending' : invalid ? 'invalid' : '') + '"><div class="pos">' + (pending ? '' : item.scratchWinner ? 'S' : item.pos ? item.pos + '°' : '—') + '</div><div class="p-main"><div class="p-name" title="' + escapeHtml(j.display_name) + '">' + nombreLED(j.display_name) + '</div>' + (pending ? '<div class="p-sub">Sin tarjeta presentada</div>' : !pair && details ? '<div class="p-sub">' + escapeHtml(details) + '</div>' : '') + '</div><div class="scorebox"><div class="net">' + (pending ? '' : escapeHtml(valorDisplay(score))) + '</div><div class="label-net">' + (pending || invalid ? '' : series && !j.series_complete ? 'PARCIAL' : label) + '</div></div></div>';
+        }
+
+        function mediaInlineHtml() {
+            if (!MOSTRAR_MEDIA) return "";
+
+            if (!mediaItems.length) {
+                return `
+          <div class="media-inline">
+            <div class="media-empty">
+              <div class="big">⛳</div>
+              <div class="small">Sin archivos cargados en tv-media</div>
+            </div>
+          </div>
+        `;
+            }
+
+            const item = mediaItems[mediaIndex] || mediaItems[0];
+            return `
+        <div class="media-inline">
+          
+          <img class="media-img media-${escapeHtml(item.type || 'imagen')}" src="${escapeHtml(item.url)}" alt="${escapeHtml(item.label || "Imagen TV")}" onerror="this.closest('.media-inline').style.display='none'">
+        </div>
+      `;
+        }
+
+        function filasLED(grupo) {
+            const positions = calcularPosiciones(grupo.lista);
+            const valid = positions.filter(x => !esNoValido(x.jugador) && !sinTarjeta(x.jugador)).slice(0, 15);
+            const states = positions.filter(x => esNoValido(x.jugador) && !sinTarjeta(x.jugador));
+            const pending = positions.filter(x => sinTarjeta(x.jugador)).sort((a, b) => String(a.jugador.display_name).localeCompare(String(b.jugador.display_name), 'es'));
+            return [...valid, ...states, ...pending];
+        }
+        function renderCategoria(grupo) {
+            const rows = filasLED(grupo), name = normalizarTexto(grupo.cat.name);
+            const color = /roja|dama/.test(name) ? 'red' : /amarill/.test(name) ? 'yellow' : /blanc/.test(name) ? 'white' : /negr/.test(name) ? 'black' : 'green';
+            return '<article class="category ' + color + '"><div class="cat-head"><strong class="cat-name">' + escapeHtml(grupo.cat.name) + '</strong><span class="cat-page">' + (rows.some(x => sinTarjeta(x.jugador)) ? 'RESULTADOS Y PENDIENTES' : 'PRIMEROS ' + rows.length) + '</span></div><div class="players"><div class="players-track">' + (rows.map(renderPlayerCard).join('') || '<div class="empty-cat">Esperando resultados</div>') + '</div></div></article>';
+        }
+
+        function ajustarNombresLED() {
+            for (const node of document.querySelectorAll('.p-name,.scratch-name')) {
+                node.style.fontSize = '';
+                let size = parseFloat(getComputedStyle(node).fontSize);
+                while (node.scrollWidth > node.clientWidth + 1 && size > 17) node.style.fontSize = (--size) + 'px';
+            }
+        }
+        function cantidadScratch(gender) { return gender === 'male' ? 1 : 0; }
+
+        function renderScratch() {
+            const bottom = document.querySelector('.bottom');
+            const show = esMedal() && !esFourball() && !esTorneoGross();
+            let count = 0;
+            for (const [id, gender, enabled] of [['scratchCabCard', 'male', MOSTRAR_SCRATCH_CAB], ['scratchDamCard', 'female', MOSTRAR_SCRATCH_DAM]]) {
+                const card = document.getElementById(id), amount = cantidadScratch(gender);
+                const visible = show && enabled && amount > 0;
+                card.classList.toggle('hidden', !visible);
+                if (!visible) continue;
+                count++;
+                const winners = jugadores.filter(j => jugadorEnRangoScratch(j, gender)).slice().sort(compararScratch).slice(0, amount);
+                const index = winners.length ? Math.floor(performance.now() / ROTATE_MS) % winners.length : 0;
+                const winner = winners[index];
+                card.querySelector('.scratch-title').textContent = 'SCRATCH ' + (gender === 'male' ? 'CABALLEROS' : 'DAMAS') + (winners.length > 1 ? ' · ' + (index + 1) + '°' : '');
+                card.querySelector('.scratch-list').innerHTML = winner ? '<span class="scratch-name">' + nombreLED(winner.display_name) + '</span><strong class="scratch-score">' + escapeHtml(VISTA_SERIE === 'aggregate' ? winner.series_scratch_gross : winner.gross) + '</strong>' : '<span class="scratch-name">Esperando resultados</span>';
+            }
+            bottom.classList.toggle('two-scratch', count === 2);
+            document.getElementById('footerMessage').hidden = count > 0;
+        }
+
+        function renderLeaderboard() {
+            const grid = document.getElementById('leaderGrid');
+            scratchGanadoresCategoriaSet = calcularScratchGanadores();
+            ledGroups = getCategoriasConJugadores();
+            const signature = ledGroups.map(group => group.cat.id).join('|');
+            if (signature !== ledSignature) { pairIndex = 0; ledPage = 0; ledScrollStart = performance.now(); ledSignature = signature; }
+            pairIndex = Math.min(pairIndex, Math.max(0, Math.ceil(ledGroups.length / 2) - 1));
+            const visible = ledGroups.slice(pairIndex * 2, pairIndex * 2 + 2);
+            const pages = Math.max(1, ...visible.map(group => Math.ceil(Math.min(20, group.lista.filter(j => !esNoValido(j)).length) / PAGE_SIZE)));
+            ledPage = Math.min(ledPage, pages - 1);
+            grid.classList.toggle('modo-una-categoria', visible.length === 1);
+            grid.style.gridTemplateColumns = visible.length === 1 ? 'minmax(0,1fr)' : 'repeat(2,minmax(0,1fr))';
+            grid.innerHTML = visible.map(renderCategoria).join('') || '<div class="empty-cat">Esperando resultados</div>';
+            grid.scrollTop = 0;
+            document.getElementById('rotationInfo').textContent = 'CATEGORÍAS ' + (pairIndex * 2 + 1) + (visible.length > 1 ? '–' + (pairIndex * 2 + 2) : '') + ' DE ' + ledGroups.length + ' · PÁG. ' + (ledPage + 1) + '/' + pages;
+            renderScratch(); ajustarNombresLED(); aplicarScrollLED(performance.now());
+        }
+
+        function ajustarTarjetas() {
+            document.querySelectorAll(".category[data-category-id] .players").forEach(players => {
+                const category = players.closest(".category");
+                const pageSize = category.classList.contains("category-rojas") ? ROJAS_PAGE_SIZE : PAGE_SIZE;
+                const height = Math.max(1, (players.clientHeight - 16 - 6 * (pageSize - 1)) / pageSize);
+                players.style.setProperty("--card-height", `${height}px`);
+                const state = scrollState.get(category.dataset.categoryId);
+                if (state) players.scrollTop = Math.min(state.position || 0, players.scrollHeight - players.clientHeight);
+            });
+        }
+
+        let pairIndex = 0;
+        let pairPauseUntil = 0;
+        let pairTransition = null;
+        function aplicarScrollLED(timestamp) {
+            const panels = [...document.querySelectorAll('.players')];
+            const distance = Math.max(0, ...panels.map(el => el.scrollHeight - el.clientHeight));
+            if (!ledScrollStart) ledScrollStart = timestamp;
+            const elapsed = timestamp - ledScrollStart;
+            const offset = Math.max(0, elapsed - ROTATE_MS) * 0.012;
+            panels.forEach(el => { el.scrollTop = Math.min(offset, el.scrollHeight - el.clientHeight); });
+            return elapsed >= ROTATE_MS + distance / 0.012 + 4000;
+        }
+        function avanzarScroll(timestamp) {
+            if (ledDeadline && timestamp >= ledDeadline) { ledScrollStart = timestamp - ROTATE_MS - 100000; ledDeadline = 0; }
+            if (aplicarScrollLED(timestamp) && ledGroups.length) {
+                pairIndex = (pairIndex + 1) % Math.max(1, Math.ceil(ledGroups.length / 2)); ledScrollStart = timestamp; ledPage = 0; renderLeaderboard();
+            }
+            scrollFrame = requestAnimationFrame(avanzarScroll);
+        }
+
+        function actualizarReloj() {
+            const ahora = new Date();
+            const hh = String(ahora.getHours()).padStart(2, "0");
+            const mm = String(ahora.getMinutes()).padStart(2, "0");
+            document.getElementById("hora").textContent = `${hh}:${mm}`;
+        }
+
+        function marcarRefresh() {
+            const ahora = new Date();
+            const hh = String(ahora.getHours()).padStart(2, "0");
+            const mm = String(ahora.getMinutes()).padStart(2, "0");
+            document.getElementById("refreshInfo").textContent = `Última act.: ${hh}:${mm}`;
+        }
+
+        function publicStorageUrl(path) {
+            const base = supabase.storage.from("tv-media").getPublicUrl(path).data.publicUrl;
+            return base + "?v=" + Date.now();
+        }
+
+        function imagenExiste(url) {
+            return new Promise(resolve => {
+                const img = new Image();
+                img.onload = () => resolve(true);
+                img.onerror = () => resolve(false);
+                img.src = url;
+            });
+        }
+
+        async function listarImagenesStorage(folder, fallbackNames = []) {
+            let urls = [];
+
+            try {
+                const { data, error } = await supabase
+                    .storage
+                    .from("tv-media")
+                    .list(folder, {
+                        limit: 60,
+                        sortBy: { column: "name", order: "asc" }
+                    });
+
+                if (!error && Array.isArray(data)) {
+                    urls = data
+                        .filter(file => file && file.name && !file.name.startsWith("."))
+                        .filter(file => /\.(jpg|jpeg|png|webp)$/i.test(file.name))
+                        .map(file => publicStorageUrl(`${folder}/${file.name}`));
+                }
+            } catch (_) {
+                urls = [];
+            }
+
+            // Respaldo por si el navegador/TV no puede listar Storage.
+            if (!urls.length && fallbackNames.length) {
+                const posibles = fallbackNames.map(name => publicStorageUrl(`${folder}/${name}`));
+                const checks = await Promise.all(posibles.map(async url => (await imagenExiste(url)) ? url : null));
+                urls = checks.filter(Boolean);
+            }
+
+            return urls;
+        }
+
+
+        function audioUrl() {
+            return supabase.storage.from("tv-media").getPublicUrl(AUDIO_PATH).data.publicUrl + "?v=" + Date.now();
+        }
+
+        function setMusicStatus(text, active = false) {
+            const el = document.getElementById("musicStatus");
+            if (!el) return;
+            el.textContent = text;
+            el.classList.toggle("off", !active);
+        }
+
+        async function iniciarMusica() {
+            if (!MUSICA_ACTIVA) {
+                setMusicStatus("🔇 Sin música", false);
+                return;
+            }
+
+            const audio = document.getElementById("bgMusic");
+            if (!audio) return;
+
+            if (!audio.src) {
+                audio.src = audioUrl();
+                audio.volume = 0.35;
+            }
+
+            try {
+                audio.muted = true;
+                audio.volume = 0.35;
+
+                await audio.play();
+
+                setTimeout(() => {
+                    audio.muted = false;
+                    audio.volume = 0.35;
+                    setMusicStatus("🎵 Música", true);
+                }, 1200);
+
+            } catch (err) {
+                setMusicStatus("🎵 Click", false);
+            }
+        }
+
+        function pausarMusica() {
+            const audio = document.getElementById("bgMusic");
+            if (audio) audio.pause();
+            setMusicStatus("🔇 Pausa", false);
+        }
+        async function cargarMedia() {
+            if (mediaLoading) return;
+            mediaLoading = true;
+            try {
+                const photos = Array.from({ length: 10 }, (_, i) => 'foto_' + String(i + 1).padStart(2, '0') + '.jpg');
+                const sponsors = Array.from({ length: 20 }, (_, i) => ['png', 'jpg', 'webp'].map(ext => 'sponsor_' + String(i + 1).padStart(2, '0') + '.' + ext)).flat();
+                const [photoUrls, sponsorUrls, logo, qr] = await Promise.all([
+                    MOSTRAR_FOTOS ? listarImagenesStorage('leaderboard', photos) : [],
+                    MOSTRAR_SPONSORS ? listarImagenesStorage('sponsors', sponsors) : [],
+                    MOSTRAR_LOGO_MEDIA ? imagenExiste(publicStorageUrl('fixed/logo.png')) : false,
+                    MOSTRAR_QR ? imagenExiste(publicStorageUrl('fixed/qr.png')) : false
+                ]);
+                sponsorItems = sponsorUrls.map(url => ({ type: 'sponsor', label: 'NOS ACOMPAÑAN', url }));
+                mediaItems = photoUrls.map(url => ({ type: 'foto', label: 'EL TORNEO EN IMÁGENES', url }));
+                if (logo) mediaItems.push({ type: 'logo', label: 'VILLA MARÍA GOLF CLUB', url: publicStorageUrl('fixed/logo.png') });
+                if (qr) mediaItems.push({ type: 'qr', label: 'ESCANEÁ EL QR', url: publicStorageUrl('fixed/qr.png') });
+                mediaIndex = 0;
+                renderMedia();
+                if (mediaTimer) clearInterval(mediaTimer);
+                mediaTimer = setInterval(() => { mediaIndex++; renderMedia(); }, MEDIA_ROTATE_MS);
+            } finally { mediaLoading = false; }
+        }
+
+        function renderMedia() {
+            const panel = document.getElementById('mediaPanel');
+            const sponsor = sponsorItems.length && MOSTRAR_SPONSORS ? sponsorItems[mediaIndex % sponsorItems.length] : null;
+            const media = mediaItems.length && MOSTRAR_MEDIA ? mediaItems[mediaIndex % mediaItems.length] : null;
+            panel.classList.toggle('hidden', !sponsor && !media);
+            document.getElementById('mainArea').classList.toggle('has-media', !!(sponsor || media));
+            panel.classList.toggle('has-both', !!sponsor && !!media);
+            document.getElementById('sponsorCard').hidden = !sponsor;
+            document.getElementById('mediaCard').hidden = !media;
+            const paint = (id, item) => {
+                const node = document.getElementById(id);
+                if (!item) { node.innerHTML = ''; return; }
+                if (node.dataset.url === item.url) return;
+                node.dataset.url = item.url;
+                node.innerHTML = '<img class="media-img media-' + escapeHtml(item.type) + '" src="' + escapeHtml(item.url) + '" alt="' + escapeHtml(item.label) + '">';
+            };
+            paint('sponsorContent', sponsor); paint('mediaContent', media);
+            if (media) document.getElementById('mediaLabel').textContent = media.label;
+            ajustarNombresLED();
+        }
+
+        async function cargarTorneosParaSelector() {
+            const setup = document.getElementById("setup");
+            const select = document.getElementById("torneoSelect");
+
+            setup.style.display = "flex";
+            document.getElementById("loading").classList.add("hidden");
+
+            const { data, error } = await supabase
+                .from("tournaments")
+                .select("id, name, tournament_date")
+                .eq("data_schema_version", 2)
+                .order("tournament_date", { ascending: false })
+                .limit(20);
+
+            if (error) {
+                select.innerHTML = `<option value="">No se pudieron cargar torneos</option>`;
+                return;
+            }
+
+            select.innerHTML = `<option value="">Seleccionar torneo...</option>` +
+                (data || []).map(t => `<option value="${t.id}">${escapeHtml(formatearFecha(t.tournament_date))} · ${escapeHtml(t.name)}</option>`).join("");
+        }
+
+        async function cargarLeaderboard() {
+            if (!torneoId || cargando) return;
+            cargando = true;
+
+            try {
+                const { data: torneo, error: errorTorneo } = await supabase
+                    .from("tournaments")
+                    .select(`
+            id,
+            name,
+            tournament_date,
+            data_schema_version,
+            series_id,
+            series_round_number,
+            scoring_mode,
+            special_prizes,
+            game_modes ( name )
+          `)
+                    .eq("id", torneoId)
+                    .eq("data_schema_version", 2)
+                    .single();
+
+                if (errorTorneo || !torneo) {
+                    throw new Error("Torneo versión 2 no encontrado");
+                }
+
+                torneoActual = torneo;
+                // La vista LED de un torneo de serie siempre presenta los acumulados.
+                VISTA_SERIE = torneo.series_id ? "aggregate" : "daily";
+                if (esTorneoGross()) {
+                    EXCLUIR_SCRATCH_EN_CATEGORIA = false;
+                }
+                document.getElementById("titulo").textContent = torneo.name;
+                document.getElementById("subtitulo").textContent = VISTA_SERIE === "aggregate" && torneo.series_id
+                    ? `Acumulado de la serie · ${torneo.game_modes?.name || ""}`
+                    : `${formatearFecha(torneo.tournament_date)} · ${torneo.game_modes?.name || ""}`;
+
+                const { data: cats, error: errorCats } = await supabase
+                    .from("tournament_categories")
+                    .select(`
+            id,
+            category_system,
+            name,
+            display_order
+          `)
+                    .eq("tournament_id", torneoId)
+                    .order("display_order", { ascending: true });
+
+                if (errorCats) throw errorCats;
+                categorias = cats || [];
+
+                if (categorias.some(cat => cat.category_system !== "new")) {
+                    throw new Error("El torneo contiene categorías que no pertenecen al sistema v2");
+                }
+
+                if (VISTA_SERIE === "aggregate" && torneo.series_id) {
+                    jugadores = await cargarAcumuladoSerie(torneo);
+                    registrations = [];
+                } else {
+                    VISTA_SERIE = "daily";
+
+                    const { data: scorecards, error: errorSc } = await supabase
+                        .from("scorecards")
+                        .select(`
+                id, registration_id, display_name, gross, net, total,
+                card_status, category_id, category_name, official_index,
+                playing_handicap, player_gender, hole_scores
+              `)
+                        .eq("tournament_id", torneoId);
+
+                    if (errorSc) throw errorSc;
+                    jugadores = scorecards || [];
+
+                    const { data: regs, error: errorRegs } = await supabase
+                        .from("registrations")
+                        .select("id, category_id, partner_registration_id, display_name, registration_status")
+                        .eq("tournament_id", torneoId);
+
+                    if (errorRegs) throw errorRegs;
+                    registrations = regs || [];
+                }
+
+                if (VISTA_SERIE === "daily") agregarInscriptosPendientes();
+
+                hoyosPorScorecard = {};
+                jugadores.forEach(j => {
+                    hoyosPorScorecard[j.id] = {};
+                    const holeScores = j.hole_scores || {};
+                    Object.entries(holeScores).forEach(([holeNumber, data]) => {
+                        const hole = Number(holeNumber);
+                        hoyosPorScorecard[j.id][hole] = data && typeof data === "object" ? (data.strokes ?? null) : (data ?? null);
+                    });
+                });
+
+                renderLeaderboard();
+                marcarRefresh();
+                document.getElementById("loading").classList.add("hidden");
+            } catch (err) {
+                console.error(err);
+                document.getElementById("titulo").textContent = "Error al cargar leaderboard";
+                document.getElementById("subtitulo").textContent = err?.message || "";
+                document.getElementById("leaderGrid").innerHTML = `<div class="empty-cat">No se pudieron cargar los datos.</div>`;
+                document.getElementById("loading").classList.add("hidden");
+            } finally {
+                cargando = false;
+            }
+        }
+
+        function iniciarRotacion() {
+            if (scrollFrame) cancelAnimationFrame(scrollFrame);
+            ultimoFrame = 0;
+            ledDeadline = 0; ledScrollStart = performance.now();
+            pairPauseUntil = performance.now() + 3000;
+            scrollFrame = requestAnimationFrame(avanzarScroll);
+        }
+
+        function iniciarRefreshFallback() {
+            if (refreshTimer) clearInterval(refreshTimer);
+            refreshTimer = setInterval(cargarLeaderboard, FALLBACK_REFRESH_MS);
+        }
+
+        function iniciarRealtime() {
+            if (!torneoId) return;
+            if (realtimeChannel) supabase.removeChannel(realtimeChannel);
+
+            realtimeChannel = supabase
+                .channel(`leaderboard-tv-${torneoId}`)
+                .on("postgres_changes", {
+                    event: "*",
+                    schema: "public",
+                    table: "scorecards",
+                    filter: `tournament_id=eq.${torneoId}`
+                }, () => cargarLeaderboard())
+                .on("postgres_changes", {
+                    event: "*",
+                    schema: "public",
+                    table: "tournament_categories",
+                    filter: `tournament_id=eq.${torneoId}`
+                }, () => cargarLeaderboard())
+                .subscribe();
+        }
+
+
+        function iniciarPollingSettings() {
+            if (settingsPollTimer) clearInterval(settingsPollTimer);
+
+            settingsPollTimer = setInterval(async () => {
+                try {
+                    const { data, error } = await supabase
+                        .from("tv_settings")
+                        .select("*")
+                        .eq("id", SETTINGS_ID)
+                        .single();
+
+                    if (error || !data) return;
+
+                    const nuevaMarca = firmaSettings(data);
+                    if (!ultimaMarcaSettings) {
+                        ultimaMarcaSettings = nuevaMarca;
+                        return;
+                    }
+
+                    if (nuevaMarca !== ultimaMarcaSettings) {
+                        ultimaMarcaSettings = nuevaMarca;
+                        aplicarSettings(data);
+                        await recargarPorCambioSettings();
+                    }
+                } catch (err) {
+                    console.warn("No se pudo revisar tv_settings", err);
+                }
+            }, 5000);
+        }
+
+        function iniciarRealtimeSettings() {
+            if (settingsChannel) supabase.removeChannel(settingsChannel);
+
+            settingsChannel = supabase
+                .channel(`tv-settings-${SETTINGS_ID}`)
+                .on("postgres_changes", {
+                    event: "*",
+                    schema: "public",
+                    table: "tv_settings",
+                    filter: `id=eq.${SETTINGS_ID}`
+                }, () => recargarPorCambioSettings())
+                .subscribe();
+        }
+
+        async function inicializar() {
+            actualizarReloj();
+            setInterval(actualizarReloj, 1000);
+
+            document.addEventListener('keydown', event => {
+                if (event.key.toLowerCase() === 'f') document.documentElement.requestFullscreen?.().catch(() => { });
+                if (['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft'].includes(event.key)) {
+                    event.preventDefault();
+                    ledDeadline = 0;
+                    if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') { pairIndex = Math.max(0, pairIndex - 1); ledPage = 0; renderLeaderboard(); }
+                    else { ledDeadline = performance.now(); }
+                }
+            });
+            window.addEventListener('resize', ajustarPantalla);
+            document.addEventListener("click", () => {
+                document.documentElement.requestFullscreen?.();
+                iniciarMusica();
+            }, { once: true });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key.toLowerCase() === "m") {
+                    const audio = document.getElementById("bgMusic");
+                    if (audio && !audio.paused) pausarMusica();
+                    else iniciarMusica();
+                }
+            });
+
+            try {
+                await cargarSettings();
+                ajustarPantalla();
+            } catch (err) {
+                console.error(err);
+                document.getElementById("titulo").textContent = "Error en configuración TV";
+                document.getElementById("subtitulo").textContent = err?.message || "No se pudo leer tv_settings";
+                document.getElementById("leaderGrid").innerHTML = `<div class="empty-cat">No se pudo leer tv_settings.</div>`;
+                document.getElementById("loading").classList.add("hidden");
+                return;
+            }
+
+            if (!torneoId) {
+                document.getElementById("titulo").textContent = "Sin torneo seleccionado";
+                document.getElementById("subtitulo").textContent = "Elegí un torneo desde tv_control.html";
+                document.getElementById("leaderGrid").innerHTML = `<div class="empty-cat">Sin torneo seleccionado</div>`;
+                document.getElementById("loading").classList.add("hidden");
+                iniciarRealtimeSettings();
+                iniciarPollingSettings();
+                return;
+            }
+
+            await cargarLeaderboard();
+            cargarMedia().catch(console.warn);
+            iniciarRotacion();
+            iniciarRefreshFallback();
+            iniciarRealtime();
+            iniciarRealtimeSettings();
+            iniciarPollingSettings();
+            iniciarMusica();
+        }
+
+        function ajustarPantalla() {
+            const scale = Math.min(innerWidth / 1040, innerHeight / 416);
+            const screen = document.querySelector('.screen');
+            screen.style.transform = 'translate(-50%, -50%) scale(' + scale + ')';
+        }
+        ajustarPantalla();
+        setInterval(() => cargarMedia().catch(console.warn), 60000);
+        inicializar();
+    </script>
+</body>
+
+</html>
